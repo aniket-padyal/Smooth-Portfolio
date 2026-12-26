@@ -16,10 +16,10 @@ const Expertise = () => {
 
         <div className="right md:w-2/4  ">
           {expertise.map(({ order, heading, info, skills }) => (
-            <div key={order} className= "h-96 flex flex-col justify-between p-8 my-5 rounded-2xl bg-ink text-bg ">
+            <div key={order} className= "h-96 flex flex-col justify-between p-8 my-5 rounded-2xl border border-line bg-surface text-ink">
               <div className="flex items-baseline gap-6">
                 <h3 className="text-2xl opacity-60 ">{order}</h3>
-                <h3 className="text-2xl font-semibold">{heading}</h3>
+                <h3 className="text-2xl">{heading}</h3>
               </div>
 
             <div>

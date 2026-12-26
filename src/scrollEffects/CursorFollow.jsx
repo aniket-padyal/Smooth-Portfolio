@@ -13,6 +13,7 @@ const CursorFollow = () => {
     const yTo = gsap.quickTo(cursor, "y", { duration: 0.1, ease: "power3" });
 
     const handleMouseMove = (e) => {
+      gsap.set(cursor, { opacity: 1 }); // hidden until the mouse first moves
       xTo(e.clientX);
       yTo(e.clientY);
     };
@@ -26,7 +27,7 @@ const CursorFollow = () => {
 
   return (
     <div
-      className="cursor w-2 h-2 fixed top-0 left-0 bg-bg rounded-full pointer-events-none "
+      className="cursor hidden pointer-fine:block opacity-0 w-2 h-2 fixed top-0 left-0 bg-accent rounded-full pointer-events-none "
       ref={cursorRef}
     ></div>
   );

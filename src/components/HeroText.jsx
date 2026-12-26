@@ -17,9 +17,9 @@ const TextReveal = () => {
 
       gsap.fromTo(
         split.words,
-        { opacity: 0.15 }, // faded white
+        { opacity: 0.15 }, // faded
         {
-          opacity: 1, // solid white
+          opacity: 1, // solid
           ease: "none",
           stagger: 0.1, // words light up one after another
           scrollTrigger: {
@@ -41,7 +41,7 @@ const TextReveal = () => {
   return (
     <section
       ref={sectionRef}
-      className="flex min-h-screen w-full items-center bg-bg px-6 py-32 text-white md:px-16"
+      className="flex min-h-screen w-full items-center bg-bg px-6 py-32 text-ink md:px-16"
     >
       <p
         ref={textRef}

@@ -37,12 +37,23 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 
 **Chosen look:** mostly light (off-white background, near-black text, lots of space), with dark project screens as the dramatic moment.
 
+**Theme: Warm Paper.** Colors live in `src/index.css`; use the theme classes (`bg-bg`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `accent`), never fixed colors, except on the always-dark project screens.
+
+| | Background | Surface | Text | Muted | Lines | Accent |
+|---|---|---|---|---|---|---|
+| Light | `#F8F6F2` | `#FFFFFF` | `#1C1917` | `#6B645C` | `#E4DFD6` | `#C2410C` |
+| Dark | `#12110F` | `#1C1A17` | `#F5F2EC` | `#A39B90` | `#2E2A25` | `#FF7A3D` |
+
+**Fonts:** Instrument Serif for headings (regular weight only, no bold) and Inter for everything else.
+
+**Motion rules:** content fades and rises gently once, nothing loops without a reason, and animations switch off for `prefers-reduced-motion`.
+
 **Light and dark mode:** a sun/moon button in the navbar. The site opens in light for everyone and remembers the visitor's choice. Project screens stay dark in both modes. Check every section in both.
 
 **Pages:** Home (keeps the project gallery), What I Build (`/what-i-build`) and Get In Touch (`/get-in-touch`, email link and copy button, no form). Needs `react-router` and a `vercel.json` rewrite; ask Aniket before installing. Reset scroll and clean up ScrollTriggers between pages.
 
 - [x] **Step 0: Quick fixes.** Real GitHub and LinkedIn links in the footer, Maestrino project in place of the placeholder, working menu links, lint errors
-- [ ] **Step 1: Design base.** Light and dark color sets, one accent, fonts, spacing and motion rules in the shared theme
+- [x] **Step 1: Design base.** Light and dark color sets, one accent, fonts, spacing and motion rules in the shared theme
 - [ ] **Step 2: Intro card.** New first screen with Aniket's own photo (or none) and one line about him
 - [ ] **Step 3: Navbar.** Simpler menu, logo readable on every background, sun/moon button, page links and basic page setup
 - [ ] **Step 4: Scroll text.** Aniket's own story and a new reveal

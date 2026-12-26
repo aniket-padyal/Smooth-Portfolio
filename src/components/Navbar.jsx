@@ -10,8 +10,11 @@ const Navbar = () => {
   // const toggleTheme = () => setIsLight((prev) => !prev);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5">
-<h1 className="text-4xl text-white mix-blend-difference">aniket.dev</h1>
+    <>
+    {/* Outside the nav so the blend works against the page: dark on light, light on dark */}
+    <h1 className="fixed left-6 top-6 z-50 text-4xl text-white mix-blend-difference">aniket.dev</h1>
+
+    <nav className="fixed right-0 top-0 z-50 px-6 py-5">
 
       {/* Menu Toggle Button */}
       <button
@@ -78,6 +81,7 @@ const Navbar = () => {
         </button> */}
       </div>
     </nav>
+    </>
   );
 };
 
