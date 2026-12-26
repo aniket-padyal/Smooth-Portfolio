@@ -1,6 +1,7 @@
 import jewellery from "../images/Ani-Jewellery.png";
 import macOS from "../images/MacOS-Portfolio.png";
 import maestrino from "../images/maestrino.png"
+import aniket from "../images/aniket-intro.webp";
 
 const expertise = [
   {
@@ -30,6 +31,14 @@ const skills = [
   { label: "GSAP", style: "bg-neutral-800 text-white" },
 ]
 
+// Intro card: used for both the code view and the finished card
+const developer = {
+  name: "Aniket Padyal",
+  role: "Frontend Developer",
+  city: "Mumbai",
+  photo: aniket,
+};
+
 const navLinks = ["Home", "What I Build", "Get In Touch"];
 
 const projects = [
@@ -56,4 +65,4 @@ const projects = [
   },
 ];
 
-export{ expertise, skills, navLinks, projects };
+export{ expertise, skills, navLinks, developer, projects };

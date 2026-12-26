@@ -11,6 +11,10 @@
   --color-muted: #6b645c;
   --color-accent: #c2410c;
 
+  /* Stone gray behind the intro photo, same in both modes */
+  --color-photo-top: #eeedeb;
+  --color-photo-bottom: #d9d6d2;
+
   /* Fonts */
   --font-heading: "Instrument Serif", serif;
   --font-body: "Inter", sans-serif;

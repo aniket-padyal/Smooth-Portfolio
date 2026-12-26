@@ -54,7 +54,7 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 
 - [x] **Step 0: Quick fixes.** Real GitHub and LinkedIn links in the footer, Maestrino project in place of the placeholder, working menu links, lint errors
 - [x] **Step 1: Design base.** Light and dark color sets, one accent, fonts, spacing and motion rules in the shared theme
-- [ ] **Step 2: Intro card.** New first screen with Aniket's own photo (or none) and one line about him
+- [x] **Step 2: Intro card.** New first screen with Aniket's own photo (or none) and one line about him
 - [ ] **Step 3: Navbar.** Simpler menu, logo readable on every background, sun/moon button, page links and basic page setup
 - [ ] **Step 4: Scroll text.** Aniket's own story and a new reveal
 - [ ] **Step 5: Marquee.** Calmer version, or merge or remove it
