@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navLinks } from "../data/constant";
 
 const Navbar = () => {
@@ -58,6 +58,7 @@ const Navbar = () => {
             >
               <a
                 href={`#${link.toLowerCase().replaceAll(" ", "-")}`}
+                onClick={() => setIsMenuOpen(false)}
                 className="transition-opacity hover:opacity-70"
               >
                 {link}

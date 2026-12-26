@@ -1,5 +1,6 @@
 import jewellery from "../images/Ani-Jewellery.png";
 import macOS from "../images/MacOS-Portfolio.png";
+import maestrino from "../images/maestrino.png"
 
 const expertise = [
   {
@@ -37,14 +38,14 @@ const projects = [
     title: "Imitation Jewellery Store",
     tag: "E-commerce · React · GSAP",
     image: jewellery,
-    link: "https://pand-bjewels.vercel.app/",
+    link: "https://pand-bjewels.vercel.app",
   },
   {
     id: "02",
-    title: "Habit Tracker",
-    tag: "React · Tailwind",
-    image: "/projects/habit.jpg",
-    link: "https://your-live-link.com",
+    title: "Maestrino",
+    tag: "Next · Tailwind · GSAP · Supabase",
+    image: maestrino,
+    link: "https://half-time.vercel.app/",
   },
   {
     id: "03",

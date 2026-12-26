@@ -44,7 +44,7 @@ const Projects = () => {
   );
 
   return (
-    <section ref={root}>
+    <section id="what-i-build" ref={root}>
       {/* Marquee */}
       <div>
         <Marquee
