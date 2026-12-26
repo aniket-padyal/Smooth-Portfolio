@@ -17,7 +17,7 @@ const Footer = () => {
           <ul className="flex gap-6 text-sm">
             <li>
               <a
-                href="https://github.com/your-real-username"
+                href="https://github.com/aniket-padyal"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:opacity-70"
@@ -27,7 +27,7 @@ const Footer = () => {
             </li>
             <li>
               <a
-                href="https://linkedin.com/in/your-real-username"
+                href="https://www.linkedin.com/in/aniket-padyal-354653308/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:opacity-70"

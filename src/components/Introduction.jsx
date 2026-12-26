@@ -28,7 +28,7 @@ const Introduction = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center">
+    <div id="home" className="flex min-h-screen w-full flex-col items-center justify-center">
       <div
         ref={cardRef}
         className="w-60 sm:w-80 overflow-hidden rounded-xl border border-neutral-800 bg-surface px-5 pb-6 pt-4 text-white will-change-transform"
