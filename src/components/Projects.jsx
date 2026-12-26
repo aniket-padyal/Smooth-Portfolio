@@ -63,14 +63,14 @@ const Projects = () => {
           {projects.map(({ id, title, tag, image, link }) => (
             <div
               key={id}
-              className="relative flex items-center justify-center overflow-hidden px-6 py-16 md:h-screen md:w-screen md:shrink-0 md:py-0"
+              className="relative flex items-center justify-center overflow-hidden bg-black px-6 py-16 md:h-screen md:w-screen md:shrink-0 md:py-0"
             >
               {/* Blurred full-bleed backdrop */}
               <img
                 src={image}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-50 "
+                className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-25"
               />
 
               {/* Centered project card */}
@@ -88,7 +88,7 @@ const Projects = () => {
                   />
                 </div>
                 <div className="mt-4 flex items-baseline justify-between">
-                  <h3 className="text-2xl font-semibold">{title}</h3>
+                  <h3 className="text-2xl">{title}</h3>
                   <span className="text-sm opacity-70">{id}</span>
                 </div>
                 <p className="text-sm opacity-70">{tag}</p>

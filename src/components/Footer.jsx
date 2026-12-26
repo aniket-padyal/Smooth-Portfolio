@@ -2,7 +2,7 @@ import Marquee from "../scrollEffects/Marquee";
 
 const Footer = () => {
   return (
-    <footer id="get-in-touch" className="bg-ink pt-10 text-bg">
+    <footer id="get-in-touch" className="border-t border-line bg-surface pt-10 text-ink">
       <div className="mx-6 py-15 md:flex md:items-start md:justify-between md:gap-10">
         <h2 className="mb-5 text-4xl sm:text-6xl md:mb-0">aniket.dev</h2>
 
