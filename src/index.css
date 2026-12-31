@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+/* short: for low screens, such as small laptops and phones with browser bars */
+@custom-variant short (@media (max-height: 780px));
+
 @theme static {
   /* Warm Paper: light mode (default) */
   --color-bg: #f8f6f2;
