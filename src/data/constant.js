@@ -39,7 +39,15 @@ const developer = {
   photo: aniket,
 };
 
-const navLinks = ["Home", "What I Build", "Get In Touch"];
+const navLinks = [
+  { label: "Home", to: "/" },
+  { label: "What I Build", to: "/what-i-build" },
+  { label: "Get In Touch", to: "/get-in-touch" },
+];
+
+const contact = {
+  email: "aniketpadyal07@gmail.com",
+};
 
 const projects = [
   {
@@ -65,4 +73,4 @@ const projects = [
   },
 ];
 
-export{ expertise, skills, navLinks, developer, projects };
+export{ expertise, skills, navLinks, contact, developer, projects };
