@@ -56,7 +56,7 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 - [x] **Step 1: Design base.** Light and dark color sets, one accent, fonts, spacing and motion rules in the shared theme
 - [x] **Step 2: Intro card.** New first screen with Aniket's own photo (or none) and one line about him
 - [x] **Step 3: Navbar.** Simpler menu, logo readable on every background, sun/moon button, page links and basic page setup
-- [ ] **Step 4: Scroll text.** Aniket's own story and a new reveal
+- [x] **Step 4: Scroll text.** Aniket's own story and a new reveal
 - [ ] **Step 5: Marquee.** Calmer version, or merge or remove it
 - [ ] **Step 6: Expertise.** Cleaner layout, no text overflow on small phones
 - [ ] **Step 7: Project gallery.** Dark screens, bigger visuals, short project stories, compressed images. Also build the What I Build page with detailed project stories

@@ -39,6 +39,19 @@ const developer = {
   photo: aniket,
 };
 
+// Scroll text: Then, Now, Next
+const story = [
+  { word: "Then", text: "I built a strong background in visual design." },
+  {
+    word: "Now",
+    text: "I combine it with modern frontend development, turning wireframes into clean, interactive and responsive web products.",
+  },
+  {
+    word: "Next",
+    text: "I want to keep designing and building performance-driven digital experiences.",
+  },
+];
+
 const navLinks = [
   { label: "Home", to: "/" },
   { label: "What I Build", to: "/what-i-build" },
@@ -73,4 +86,4 @@ const projects = [
   },
 ];
 
-export{ expertise, skills, navLinks, contact, developer, projects };
+export{ expertise, skills, navLinks, contact, developer, story, projects };
