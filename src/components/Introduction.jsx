@@ -5,109 +5,91 @@ import DeveloperCard from "./DeveloperCard";
 
 gsap.registerPlugin(useGSAP);
 
-const VIEWS = ["code", "preview"];
+const VIEWS = ["cover", "preview"];
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Position inside the card, ignoring any animation currently applied
-const positionIn = (card, el) => {
-  let x = 0;
-  let y = el.offsetHeight / 2;
-  for (let node = el; node && node !== card; node = node.offsetParent) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-  }
-  return { x, y };
-};
-
-const fontSize = (el) => parseFloat(getComputedStyle(el).fontSize);
-
 const Introduction = () => {
   const sectionRef = useRef(null);
-  const typing = useRef(null); // plays once on load
-  const morph = useRef(null); // code (0) to finished card (1)
-  const [view, setView] = useState(() => (prefersReducedMotion() ? "preview" : "code"));
+  const intro = useRef(null); // plays once on load
+  const settle = useRef(null); // cover (0) to finished card (1)
+  const [view, setView] = useState(() => (prefersReducedMotion() ? "preview" : "cover"));
 
   useGSAP(
     () => {
       const select = gsap.utils.selector(sectionRef);
       const [card] = select(".dev-card");
-      const [caret] = select(".code-caret");
-      const lines = select(".code-line");
 
-      // 1. Code turns into the card: each value travels from its place in the code
-      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.inOut" } });
-      tl.fromTo(".dev-code", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "none" }, 0);
+      // Percent of the card's width in pixels, the same as cqw in the CSS
+      const cqw = (amount) => (card.clientWidth * amount) / 100;
+      const belowPhoto = () => card.clientHeight - cqw(102.2);
 
-      // Bottom line first, so the texts never cross on the way down
-      select("[data-to]").reverse().forEach((target, i) => {
-        const [source] = select(`[data-from="${target.dataset.to}"]`);
-        const start = 0.14 * i;
+      // 1. The cover settles into the finished card
+      const tl = gsap.timeline({ paused: true, defaults: { duration: 1.3, ease: "power3.inOut" } });
+
+      // The photo fills the card, then shrinks into its frame
+      tl.fromTo(
+        ".dev-frame",
+        { clipPath: "inset(0px 0px 0px 0px round 28px)" },
+        {
+          clipPath: () => {
+            const side = Math.round(cqw(3.3)); // whole pixels keep the edge sharp
+            return `inset(${side}px ${side}px ${Math.round(belowPhoto())}px ${side}px round 18px)`;
+          },
+        },
+        0
+      ).fromTo(
+        ".dev-person",
+        { y: belowPhoto, scale: 1.22, transformOrigin: "50% 100%" },
+        { y: 0, scale: 1 },
+        0
+      );
+
+      // Each text starts near the top of the cover and glides down behind the person
+      const glide = (selector, { top, scale, start }) => {
+        const [text] = select(selector);
 
         tl.fromTo(
-          target,
-          {
-            x: () => positionIn(card, source).x - positionIn(card, target).x,
-            y: () => positionIn(card, source).y - positionIn(card, target).y,
-            scale: () => fontSize(source) / fontSize(target),
-            transformOrigin: "left center",
-          },
-          { x: 0, y: 0, scale: 1, duration: 1 },
+          text,
+          { y: () => cqw(top) - text.offsetTop, scale, transformOrigin: "left top" },
+          { y: 0, scale: 1 },
           start
-        ).fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, start);
-      });
-
-      tl.fromTo(
-        ".dev-photo",
-        { clipPath: "inset(0% 0% 100% 0% round 18px)" },
-        { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.1 },
-        0.2
-      ).fromTo(".dev-photo img", { scale: 1.12 }, { scale: 1, duration: 1.3 }, 0.2);
-
-      morph.current = tl;
-
-      // 2. On load the code types itself, then becomes the card
-      const caretToEnd = () => {
-        const last = lines[lines.length - 1];
-        gsap.set(caret, { x: last.offsetLeft + last.offsetWidth + 2, y: last.offsetTop });
+        ).fromTo(
+          text,
+          { "--settled": 0 },
+          { "--settled": 1, duration: 0.22, ease: "none" },
+          start + 0.7 // as it leaves the photo
+        );
       };
 
+      glide(".dev-role", { top: 7, scale: 1, start: 0 });
+      glide(".dev-name", { top: 17.2, scale: 1.5, start: 0.09 });
+      glide(".dev-city", { top: 7, scale: 1, start: 0.15 });
+
+      settle.current = tl;
+
+      // 2. On load the cover rises in, waits a moment, then settles
       if (prefersReducedMotion()) {
         tl.progress(1);
-        caretToEnd();
       } else {
         tl.progress(1).progress(0);
 
-        const type = gsap.timeline({
-          onComplete: () => {
-            setView("preview");
-            tl.play();
-          },
-        });
-
-        type.from(".dev-stage", { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" });
-        gsap.set(lines, { clipPath: "inset(0% 100% 0% 0%)" });
-
-        lines.forEach((line) => {
-          const letters = line.textContent.length;
-          const step = { duration: letters * 0.035, ease: `steps(${letters})` };
-
-          type
-            .set(caret, { x: line.offsetLeft, y: line.offsetTop })
-            .to(line, { clipPath: "inset(0% 0% 0% 0%)", ...step })
-            .to(caret, { x: line.offsetLeft + line.offsetWidth + 2, ...step }, "<");
-        });
-
-        type.to({}, { duration: 0.6 }); // a moment to read it
-        typing.current = type;
+        intro.current = gsap
+          .timeline({
+            onComplete: () => {
+              setView("preview");
+              tl.play();
+            },
+          })
+          .from(".dev-stage", { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" })
+          .to({}, { duration: 0.9 }); // a moment to read it
       }
 
       // Measure again when the card changes size
       const handleResize = () => {
         const progress = tl.progress();
-        tl.progress(0).invalidate().progress(progress);
-        if (!typing.current?.isActive()) caretToEnd();
+        tl.progress(0).invalidate().progress(1).progress(progress);
       };
 
       window.addEventListener("resize", handleResize);
@@ -117,15 +99,15 @@ const Introduction = () => {
   );
 
   const show = (next) => {
-    // Clicking during the typing skips to the end of it
-    if (typing.current?.isActive()) typing.current.progress(1, true).kill();
+    // Clicking during the intro skips to the end of it
+    if (intro.current?.isActive()) intro.current.progress(1, true).kill();
 
     setView(next);
     const forward = next === "preview";
 
-    if (prefersReducedMotion()) morph.current.progress(forward ? 1 : 0);
-    else if (forward) morph.current.timeScale(1).play();
-    else morph.current.timeScale(1.3).reverse();
+    if (prefersReducedMotion()) settle.current.progress(forward ? 1 : 0);
+    else if (forward) settle.current.timeScale(1).play();
+    else settle.current.timeScale(1.2).reverse();
   };
 
   return (
