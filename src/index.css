@@ -78,6 +78,41 @@ body::-webkit-scrollbar {
   }
 }
 
+/* A thin line that draws itself under a link, from left to right.
+   Inside a "group", pointing at any link of the group draws it too */
+@utility draw-line {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--line-bottom, 0.25rem);
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    &:hover::after,
+    .group:has(a:hover) &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-bg);

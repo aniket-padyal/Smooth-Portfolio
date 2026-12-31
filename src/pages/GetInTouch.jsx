@@ -1,4 +1,5 @@
 import CopyEmail from "../components/CopyEmail";
+import MumbaiTime from "../components/MumbaiTime";
 import { contact } from "../data/constant";
 
 // Together with the thin footer (5rem) this fills one screen
@@ -11,7 +12,7 @@ const GetInTouch = () => (
         <h2 className="font-body text-base tracking-normal text-muted">Email</h2>
         <a
           href={`mailto:${contact.email}`}
-          className="mt-3 block w-fit whitespace-nowrap font-heading text-[min(8.8vw,4.5rem)] leading-tight tracking-[-0.02em] transition-colors hover:text-accent"
+          className="draw-line mt-3 block w-fit whitespace-nowrap font-heading text-[min(8.8vw,4.5rem)] leading-tight tracking-[-0.02em] [--line-bottom:-0.125rem] lg:max-xl:text-6xl"
         >
           {contact.email}
         </a>
@@ -20,22 +21,25 @@ const GetInTouch = () => (
         </div>
       </div>
 
-      <div className="lg:text-right">
-        <h2 className="font-body text-base tracking-normal text-muted">Elsewhere</h2>
-        <ul className="mt-2">
-          {contact.links.map(({ label, href }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block py-1.5 transition-colors hover:text-accent"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-col gap-12 md:flex-row md:gap-24 lg:gap-18 lg:text-right">
+        <MumbaiTime />
+        <div>
+          <h2 className="font-body text-base tracking-normal text-muted">Elsewhere</h2>
+          <ul className="mt-2">
+            {contact.links.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="draw-line inline-block py-1.5"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
