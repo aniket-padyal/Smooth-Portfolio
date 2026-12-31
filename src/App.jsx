@@ -10,6 +10,7 @@ import { navLinks } from "./data/constant";
 
 function App() {
   const { pathname } = useLocation();
+  const isContactPage = pathname === "/get-in-touch";
 
   // Browser tab title for each page
   useEffect(() => {
@@ -18,10 +19,18 @@ function App() {
   }, [pathname]);
 
   return (
-    <>
+    // "isolate" keeps the footer, which sits behind the page, above the background
+    <div className="isolate bg-bg">
       <CursorFollow />
       <Navbar />
-      <main>
+      {/* The page is a cover: at the end it lifts up and shows the footer under it */}
+      <main
+        className={
+          isContactPage
+            ? ""
+            : "overflow-clip rounded-b-3xl border-b border-line bg-bg shadow-[0_12px_32px_-22px_rgba(28,25,23,0.6)]"
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/what-i-build" element={<WhatIBuild />} />
@@ -29,8 +38,8 @@ function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
-    </>
+      <Footer isSmall={isContactPage} />
+    </div>
   );
 }
 

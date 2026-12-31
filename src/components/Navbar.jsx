@@ -6,6 +6,7 @@ import { navLinks } from "../data/constant";
 
 const Navbar = () => {
   const { key } = useLocation();
+  const navRef = useRef(null);
   const menuButton = useRef(null);
 
   // Remembers which visit the menu was opened on, so any page change closes it
@@ -14,7 +15,7 @@ const Navbar = () => {
 
   const toggleMenu = () => setOpenedOn(isMenuOpen ? null : key);
 
-  // Escape closes the menu
+  // Escape, or a click anywhere outside the menu, closes it
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -24,8 +25,16 @@ const Navbar = () => {
       menuButton.current.focus();
     };
 
+    const handlePointer = (e) => {
+      if (!navRef.current.contains(e.target)) setOpenedOn(null);
+    };
+
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    window.addEventListener("pointerdown", handlePointer);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("pointerdown", handlePointer);
+    };
   }, [isMenuOpen]);
 
   return (
@@ -39,8 +48,9 @@ const Navbar = () => {
         aniket.dev
       </Link>
 
-      <nav aria-label="Main" className="fixed right-0 top-0 z-50 px-6 py-5">
-        {/* Menu Toggle Button */}
+      <nav ref={navRef} aria-label="Main">
+        {/* Menu button. Same blend as the logo: a white circle on dark parts of the page and
+            a black one on light parts. While open, only the X shows on top of the card */}
         <button
           ref={menuButton}
           type="button"
@@ -48,7 +58,9 @@ const Navbar = () => {
           aria-expanded={isMenuOpen}
           aria-controls="menu-card"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          className="relative z-10 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-ink p-6 text-surface"
+          className={`fixed right-6 top-5 z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full mix-blend-difference transition-colors duration-300 motion-reduce:transition-none ${
+            isMenuOpen ? "bg-transparent text-white" : "bg-white text-black"
+          }`}
         >
           <Menu
             size={25}
@@ -68,7 +80,7 @@ const Navbar = () => {
         <div
           id="menu-card"
           inert={!isMenuOpen}
-          className={`absolute right-4 top-4 min-w-55 rounded-2xl bg-ink px-7 py-5 text-surface transition-all duration-300 ease-out motion-reduce:transition-none ${
+          className={`fixed right-4 top-4 z-40 min-w-55 rounded-2xl bg-ink px-7 py-5 text-surface transition-all duration-300 ease-out motion-reduce:transition-none ${
             isMenuOpen
               ? "translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-2 scale-95 opacity-0"
