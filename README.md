@@ -9,6 +9,7 @@ The portfolio of Aniket Padyal, a frontend developer in Mumbai.
 ## What's inside
 
 **Home**
+- A short opening each time the page loads: the name comes into focus, then becomes the logo
 - An intro card that settles from a full photo cover into a finished card
 - Then, Now, Next: a short story that changes as you scroll
 - A wireframe that turns into a finished website
