@@ -21,14 +21,7 @@ const expertise = [
   },
 ];
 
-const skills = [
-  { label: "Next", style: "bg-white text-black" },
-  { label: "React", style: "bg-neutral-800 text-white" },
-  { label: "Tailwind", style: "text-white" },
-  { label: "GSAP", style: "bg-neutral-800 text-white" },
-]
-
-// Intro card: used for both the code view and the finished card
+// Intro card: used for both the cover and the finished card
 const developer = {
   name: "Aniket Padyal",
   role: "Frontend Developer",
@@ -87,4 +80,4 @@ const projects = [
   },
 ];
 
-export{ expertise, skills, navLinks, contact, developer, story, projects };
+export{ expertise, navLinks, contact, developer, story, projects };

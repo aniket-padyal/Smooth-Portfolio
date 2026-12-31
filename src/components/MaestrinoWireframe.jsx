@@ -1,5 +1,5 @@
 // A drawing of the Maestrino home page. The numbers match the pixels of
-// maestrino.png (1917 x 906), so the drawing lines up with the real screen.
+// maestrino.webp (1917 x 906), so the drawing lines up with the real screen.
 const ICONS = [1489, 1544, 1599, 1654, 1709];
 
 // Center x, center y, width, height, tilt

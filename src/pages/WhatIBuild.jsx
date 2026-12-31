@@ -33,7 +33,7 @@ const WhatIBuild = () => {
       <h1 className="text-6xl md:text-8xl">What I Build</h1>
 
       <div className="mt-14 flex flex-col gap-24 md:mt-20 md:gap-40">
-        {projects.map(({ id, title, tag, image, link }) => (
+        {projects.map(({ id, title, tag, image, link }, i) => (
           <article key={id}>
             <div className="project-item">
               <div className="aspect-4/3 overflow-hidden rounded-xl border border-line md:aspect-[1917/906] md:rounded-2xl">
@@ -41,6 +41,7 @@ const WhatIBuild = () => {
                 <img
                   src={image}
                   alt={`${title} home page`}
+                  loading={i === 0 ? "eager" : "lazy"}
                   className="origin-left scale-[1.02] object-top md:object-left-top"
                 />
               </div>

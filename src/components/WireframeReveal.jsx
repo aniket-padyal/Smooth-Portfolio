@@ -94,6 +94,7 @@ const WireframeReveal = () => {
                 alt={`${maestrino.title} home page`}
                 width="1917"
                 height="906"
+                loading="lazy"
                 className="wire-website absolute inset-0"
               />
               <div className="wire-line absolute inset-0 border-l-2 border-accent opacity-0" />
