@@ -28,7 +28,20 @@ const CopyEmail = () => {
       onClick={copy}
       className="min-w-36 cursor-pointer rounded-full border border-line px-6 py-2.5 text-base transition-colors hover:border-ink"
     >
-      <span aria-live="polite">{LABELS[status]}</span>
+      <span aria-live="polite" className="flex items-center justify-center gap-2">
+        {status === "copied" && (
+          // The tick draws itself: its line starts hidden and slides into view
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" strokeWidth="1.75" className="size-4 stroke-accent">
+            <path
+              d="M2.5 8.5L6 12L13.5 4"
+              pathLength="1"
+              strokeDasharray="1"
+              className="transition-[stroke-dashoffset] duration-400 ease-out [stroke-dashoffset:0] motion-safe:starting:[stroke-dashoffset:1] motion-reduce:transition-none"
+            />
+          </svg>
+        )}
+        {LABELS[status]}
+      </span>
     </button>
   );
 };

@@ -18,7 +18,7 @@ The portfolio of Aniket Padyal, a frontend developer in Mumbai.
 
 **What I Build** lists each project with a link to the live site.
 
-**Get In Touch** has an email link, a copy button, GitHub and LinkedIn.
+**Get In Touch** has an email link, a copy button, the current time in Mumbai, GitHub and LinkedIn.
 
 The whole site has a light and a dark mode, works on phones, tablets and desktops, and turns scroll animations off for visitors who prefer reduced motion.
 
