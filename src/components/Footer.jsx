@@ -1,4 +1,5 @@
 import CopyEmail from "./CopyEmail";
+import GlowText from "./GlowText";
 import { contact, developer } from "../data/constant";
 
 // Shows 2027 now, and moves on by itself each new year after that
@@ -35,25 +36,23 @@ const Footer = ({ isSmall }) => {
         <h2 className="font-body text-base tracking-normal text-muted">Let's work together</h2>
         <a
           href={`mailto:${contact.email}`}
-          className="mt-5 whitespace-nowrap font-heading text-[min(8.8vw,7rem,15svh)] leading-tight tracking-[-0.02em] transition-colors hover:text-accent"
+          className="mt-5 whitespace-nowrap font-heading text-[min(8.8vw,7rem,15svh)] leading-tight tracking-[-0.02em] motion-reduce:hover:text-accent pointer-coarse:active:text-accent"
         >
-          {contact.email}
+          <GlowText>{contact.email}</GlowText>
         </a>
-        <div className="mt-6">
-          <CopyEmail />
-        </div>
       </div>
 
       <p
         aria-hidden="true"
         className="select-none text-center font-heading text-[min(25vw,30svh)] leading-none tracking-[-0.02em] text-ink/10 [@media(max-height:500px)]:hidden"
       >
-        aniket.dev
+        <GlowText>aniket.dev</GlowText>
       </p>
 
-      <div className="mt-4 flex h-18 shrink-0 items-center justify-between border-t border-line text-sm">
-        <p className="text-muted">© {year} aniket.dev</p>
-        <ul className="flex gap-6">
+      {/* One line on wide screens. On phones the year moves to a second line */}
+      <div className="mt-4 flex shrink-0 flex-wrap items-center gap-2 md:gap-x-8 border-t border-line py-4 text-sm">
+        <p className="order-last w-full text-muted md:order-none md:mr-auto md:w-auto">© {year} aniket.dev</p>
+        <ul className="flex gap-4 md:gap-6">
           {contact.links.map(({ label, href }) => (
             <li key={label}>
               <a
@@ -67,6 +66,9 @@ const Footer = ({ isSmall }) => {
             </li>
           ))}
         </ul>
+        <div className="ml-auto md:ml-0">
+          <CopyEmail />
+        </div>
       </div>
     </footer>
   );

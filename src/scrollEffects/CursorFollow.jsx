@@ -25,10 +25,10 @@ const CursorFollow = () => {
     };
   }, []);
 
-  // White with a "difference" blend: black on light backgrounds, white on dark ones
+  // Uses the accent orange, which is brighter in dark mode
   return (
     <div
-      className="cursor hidden pointer-fine:block opacity-0 w-2 h-2 fixed top-0 left-0 z-0 bg-white mix-blend-difference rounded-full pointer-events-none"
+      className="cursor hidden pointer-fine:block opacity-0 w-2 h-2 fixed top-0 left-0 z-0 bg-accent rounded-full pointer-events-none"
       ref={cursorRef}
     ></div>
   );
