@@ -13,6 +13,7 @@ The portfolio of Aniket Padyal, a frontend developer in Mumbai.
 - Then, Now, Next: a short story that changes as you scroll
 - A wireframe that turns into a finished website
 - Expertise, shown with small moving examples
+- Journey, a dot that follows a curved line from one job to the next
 - Selected work, as full screens that stack on top of each other
 
 **What I Build** lists each project with a link to the live site.
