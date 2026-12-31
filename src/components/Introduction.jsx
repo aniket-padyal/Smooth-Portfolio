@@ -1,92 +1,147 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import DeveloperCard from "./DeveloperCard";
 
-const skills = [
-  // { label: "Next", style: "bg-white text-black" },
-  { label: "React", style: "bg-ink text-bg" },
-  { label: "Tailwind", style: "text-ink" },
-  { label: "GSAP", style: "bg-ink text-bg" },
-];
+gsap.registerPlugin(useGSAP);
+
+const VIEWS = ["cover", "preview"];
+
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const Introduction = () => {
-  const cardRef = useRef(null);
+  const sectionRef = useRef(null);
+  const intro = useRef(null); // plays once on load
+  const settle = useRef(null); // cover (0) to finished card (1)
+  const [view, setView] = useState(() => (prefersReducedMotion() ? "preview" : "cover"));
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // floating: up/down + slight sway
-      gsap.to(cardRef.current, {
-        y: -18,
-        rotation: 1.2,
-        duration: 2.4,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-    });
+  useGSAP(
+    () => {
+      const select = gsap.utils.selector(sectionRef);
+      const [card] = select(".dev-card");
 
-    return () => ctx.revert();
-  }, []);
+      // Percent of the card's width in pixels, the same as cqw in the CSS
+      const cqw = (amount) => (card.clientWidth * amount) / 100;
+      const belowPhoto = () => card.clientHeight - cqw(102.2);
+
+      // 1. The cover settles into the finished card
+      const tl = gsap.timeline({ paused: true, defaults: { duration: 1.3, ease: "power3.inOut" } });
+
+      // The photo fills the card, then shrinks into its frame
+      tl.fromTo(
+        ".dev-frame",
+        { clipPath: "inset(0px 0px 0px 0px round 28px)" },
+        {
+          clipPath: () => {
+            const side = Math.round(cqw(3.3)); // whole pixels keep the edge sharp
+            return `inset(${side}px ${side}px ${Math.round(belowPhoto())}px ${side}px round 18px)`;
+          },
+        },
+        0
+      ).fromTo(
+        ".dev-person",
+        { y: belowPhoto, scale: 1.22, transformOrigin: "50% 100%" },
+        { y: 0, scale: 1 },
+        0
+      );
+
+      // Each text starts near the top of the cover and glides down behind the person
+      const glide = (selector, { top, scale, start }) => {
+        const [text] = select(selector);
+
+        tl.fromTo(
+          text,
+          { y: () => cqw(top) - text.offsetTop, scale, transformOrigin: "left top" },
+          { y: 0, scale: 1 },
+          start
+        ).fromTo(
+          text,
+          { "--settled": 0 },
+          { "--settled": 1, duration: 0.22, ease: "none" },
+          start + 0.7 // as it leaves the photo
+        );
+      };
+
+      glide(".dev-role", { top: 7, scale: 1, start: 0 });
+      glide(".dev-name", { top: 17.2, scale: 1.5, start: 0.09 });
+      glide(".dev-city", { top: 7, scale: 1, start: 0.15 });
+
+      settle.current = tl;
+
+      // 2. On load the cover rises in, waits a moment, then settles
+      if (prefersReducedMotion()) {
+        tl.progress(1);
+      } else {
+        tl.progress(1).progress(0);
+
+        intro.current = gsap
+          .timeline({
+            onComplete: () => {
+              setView("preview");
+              tl.play();
+            },
+          })
+          .from(".dev-stage", { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" })
+          .to({}, { duration: 0.9 }); // a moment to read it
+      }
+
+      // Measure again when the card changes size
+      const handleResize = () => {
+        const progress = tl.progress();
+        tl.progress(0).invalidate().progress(1).progress(progress);
+      };
+
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
+    },
+    { scope: sectionRef }
+  );
+
+  const show = (next) => {
+    // Clicking during the intro skips to the end of it
+    if (intro.current?.isActive()) intro.current.progress(1, true).kill();
+
+    setView(next);
+    const forward = next === "preview";
+
+    if (prefersReducedMotion()) settle.current.progress(forward ? 1 : 0);
+    else if (forward) settle.current.timeScale(1).play();
+    else settle.current.timeScale(1.2).reverse();
+  };
 
   return (
-    <div id="home" className="flex min-h-screen w-full flex-col items-center justify-center">
-      <div
-        ref={cardRef}
-        className="w-60 sm:w-80 overflow-hidden rounded-xl border border-line bg-surface px-5 pb-6 pt-4 text-ink will-change-transform"
-      >
-        {/* photo with selection handles */}
-        <div className="relative border border-accent m-2 sm:m-8">
-          <img
-            className="aspect-square w-full object-cover"
-            src="https://4kwallpapers.com/images/wallpapers/lionel-messi-soccer-1920x1200-9789.jpeg"
-            alt="Aniket's profile photo"
+    <section
+      id="home"
+      ref={sectionRef}
+      className="flex min-h-svh w-full items-center justify-center px-6 pb-10 pt-22"
+    >
+      <div className="dev-stage flex w-[min(22.5rem,46svh,100%)] flex-col items-center gap-7">
+        <DeveloperCard />
+
+        <div role="group" aria-label="Card view" className="relative flex rounded-full bg-line p-1 text-sm">
+          <span
+            aria-hidden="true"
+            className={`absolute inset-y-1 left-1 w-24 rounded-full bg-surface shadow-sm transition-transform duration-300 motion-reduce:transition-none ${
+              view === "preview" ? "translate-x-full" : ""
+            }`}
           />
-          {[
-            "-left-1 -top-1",
-            "-right-1 -top-1",
-            "-left-1 -bottom-1",
-            "-right-1 -bottom-1",
-          ].map((pos) => (
-            <span
-              key={pos}
-              className={`absolute ${pos} h-2 w-2 border border-accent bg-surface`}
-            />
-          ))}
-        </div>
-
-        {/* name + role */}
-        <h1 className="mt-6 text-center text-4xl">
-          Aniket Padyal
-        </h1>
-        <p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted">
-          [Frontend Developer]
-        </p>
-
-        {/* skill chips */}
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {skills.map((s) => (
-            <span
-              key={s.label}
-              className={`rounded-full px-4 py-1 text-[8px] sm:text-xs ${s.style}`}
+          {VIEWS.map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={view === option}
+              onClick={() => show(option)}
+              className={`relative w-24 cursor-pointer rounded-full py-2 capitalize transition-colors ${
+                view === option ? "font-medium text-ink" : "text-muted hover:text-ink"
+              }`}
             >
-              {s.label}
-            </span>
+              {option}
+            </button>
           ))}
-        </div>
-
-        {/* tear line with side notches */}
-        <div className="relative my-6">
-          <div className="border-t border-dashed border-line" />
-          <span className="absolute -left-8 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-bg" />
-          <span className="absolute -right-8 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-bg" />
-        </div>
-
-        {/* footer */}
-        <div className="mt-3 flex justify-between text-[10px] uppercase tracking-widest text-muted">
-          <span>Code by Aniket©</span>
-          <span>2026</span>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
