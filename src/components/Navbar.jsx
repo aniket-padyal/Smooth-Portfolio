@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "../data/constant";
 
+const TOP_AREA = 16; // the logo only shows this close to the top of the page
+
 const Navbar = () => {
   const { key } = useLocation();
   const navRef = useRef(null);
@@ -14,6 +16,16 @@ const Navbar = () => {
   const isMenuOpen = openedOn === key;
 
   const toggleMenu = () => setOpenedOn(isMenuOpen ? null : key);
+
+  // The logo has no background, so it hides before any text can scroll behind it
+  const [isLogoHidden, setIsLogoHidden] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsLogoHidden(window.scrollY > TOP_AREA);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Escape, or a click anywhere outside the menu, closes it
   useEffect(() => {
@@ -43,7 +55,9 @@ const Navbar = () => {
       <Link
         to="/"
         aria-label="aniket.dev, home"
-        className="fixed left-6 top-6 z-50 font-heading text-4xl leading-[0.95] tracking-[-0.02em] text-white mix-blend-difference"
+        className={`fixed left-6 top-6 z-50 font-heading text-4xl leading-[0.95] tracking-[-0.02em] text-white mix-blend-difference transition-transform duration-200 ease-out focus-visible:translate-y-0 motion-reduce:transition-none ${
+          isLogoHidden ? "-translate-y-20" : ""
+        }`}
       >
         aniket.dev
       </Link>
