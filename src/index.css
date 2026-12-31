@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..600&display=swap");
-
 @import "tailwindcss";
 
 /* short: for low screens, such as small laptops and phones with browser bars */
@@ -18,7 +16,7 @@
   --color-photo-top: #eeedeb;
   --color-photo-bottom: #d9d6d2;
 
-  /* Fonts */
+  /* Fonts, loaded in index.html */
   --font-heading: "Instrument Serif", serif;
   --font-body: "Inter", sans-serif;
 }

@@ -133,7 +133,7 @@ const Introduction = () => {
               aria-pressed={view === option}
               onClick={() => show(option)}
               className={`relative w-24 cursor-pointer rounded-full py-2 capitalize transition-colors ${
-                view === option ? "font-medium text-ink" : "text-muted hover:text-ink"
+                view === option ? "font-medium text-ink" : "text-ink/75 hover:text-ink"
               }`}
             >
               {option}

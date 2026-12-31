@@ -61,7 +61,7 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 - [x] **Step 6: Expertise.** Cleaner layout, no text overflow on small phones
 - [x] **Step 7: Project gallery.** Dark stacked screens, bigger visuals, compressed images, no project stories. Also build a simple What I Build page
 - [x] **Step 8: Footer.** Simple closing and contact. Also build the Get In Touch page
-- [ ] **Step 9: Final check.** Speed, phones, reduced motion, page title and description, README
+- [x] **Step 9: Final check.** Speed, phones, reduced motion, page title and description, README
 
 ## Design direction: clean, Apple-like minimal
 - Lots of whitespace, one clear focal point per screen
