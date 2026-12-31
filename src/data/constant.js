@@ -42,6 +42,13 @@ const story = [
   },
 ];
 
+// Work journey, oldest job first. To add a new job, add a line at the end.
+// The line on the page makes room by itself; up to four jobs fit on desktop
+const journey = [
+  { type: "Intern", title: "Junior Software Engineer-Trainee", firm: "Damacloid Technologies Pvt Ltd", date: "Oct 2026" },
+  { type: "Full time", title: "Junior Software Engineer", firm: "Damacloid Technologies Pvt Ltd", date: "Jan 2027" },
+];
+
 const navLinks = [
   { label: "Home", to: "/" },
   { label: "What I Build", to: "/what-i-build" },
@@ -80,4 +87,4 @@ const projects = [
   },
 ];
 
-export{ expertise, navLinks, contact, developer, story, projects };
+export{ expertise, navLinks, contact, developer, story, journey, projects };

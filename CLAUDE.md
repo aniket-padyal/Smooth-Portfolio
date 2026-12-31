@@ -62,6 +62,8 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 - [x] **Step 7: Project gallery.** Dark stacked screens, bigger visuals, compressed images, no project stories. Also build a simple What I Build page
 - [x] **Step 8: Footer.** Simple closing and contact. Also build the Get In Touch page
 - [x] **Step 9: Final check.** Speed, phones, reduced motion, page title and description, README
+- [x] **Step 10: Journey.** A new section with Aniket's work journey as a timeline: first an intern at a firm, now full time at the same firm. Ask Aniket for the firm's name, job titles, dates, what he worked on, and where the section should go. Do not invent any of it
+- [ ] **Step 11: Small interactions.** Small, quiet interactions on the What I Build and Get In Touch pages. Suggest ideas with preview pictures first
 
 ## Design direction: clean, Apple-like minimal
 - Lots of whitespace, one clear focal point per screen
