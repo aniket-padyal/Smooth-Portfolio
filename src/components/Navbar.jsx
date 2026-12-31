@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks } from "../data/constant";
+import { CARD_START, GLIDE_START, endOpening, isOpening, playOpening } from "../scrollEffects/opening";
+
+gsap.registerPlugin(useGSAP);
 
 const TOP_AREA = 16; // the logo only shows this close to the top of the page
 
@@ -10,6 +15,52 @@ const Navbar = () => {
   const { key } = useLocation();
   const navRef = useRef(null);
   const menuButton = useRef(null);
+  const logoRef = useRef(null);
+
+  // The opening: the logo starts large in the middle, comes into focus letter by letter,
+  // then glides to its place. The menu button fades in at the end
+  useGSAP(() => {
+    if (!isOpening()) return;
+
+    const logo = logoRef.current;
+    const letters = [...logo.children];
+    const menu = menuButton.current;
+    const scale = Math.min(3.6, window.innerWidth / 200); // smaller on phones
+
+    gsap.set(logo, { transition: "none" }); // only GSAP moves it for now
+
+    const tl = gsap
+      .timeline({
+        paused: true,
+        onComplete: () => {
+          gsap.set([logo, menu, ...letters], { clearProps: "all" });
+          endOpening();
+        },
+      })
+      .fromTo(
+        letters,
+        { opacity: 0, filter: "blur(12px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.03, ease: "power2.out" }
+      )
+      .fromTo(
+        logo,
+        {
+          // The middle of the screen, then back by half of its own size. Percentages keep
+          // it centered even if the font arrives late and changes the width
+          x: window.innerWidth / 2 - logo.offsetLeft,
+          y: window.innerHeight / 2 - logo.offsetTop,
+          xPercent: -50 * scale,
+          yPercent: -50 * scale,
+          scale,
+          transformOrigin: "left top",
+        },
+        { x: 0, y: 0, xPercent: 0, yPercent: 0, scale: 1, duration: 0.9, ease: "power3.inOut" },
+        GLIDE_START
+      )
+      .from(menu, { opacity: 0, duration: 0.4, ease: "none" }, CARD_START);
+
+    return playOpening(tl);
+  });
 
   // Remembers which visit the menu was opened on, so any page change closes it
   const [openedOn, setOpenedOn] = useState(null);
@@ -53,13 +104,16 @@ const Navbar = () => {
     <>
       {/* Outside the nav so the blend works against the page: dark on light, light on dark */}
       <Link
+        ref={logoRef}
         to="/"
         aria-label="aniket.dev, home"
         className={`fixed left-6 top-6 z-50 font-heading text-4xl leading-[0.95] tracking-[-0.02em] text-white mix-blend-difference transition-transform duration-200 ease-out focus-visible:translate-y-0 motion-reduce:transition-none ${
           isLogoHidden ? "-translate-y-20" : ""
         }`}
       >
-        aniket.dev
+        {[..."aniket.dev"].map((letter, i) => (
+          <span key={i}>{letter}</span>
+        ))}
       </Link>
 
       <nav ref={navRef} aria-label="Main">

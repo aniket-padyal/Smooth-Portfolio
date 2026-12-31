@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import DeveloperCard from "./DeveloperCard";
+import { CARD_START, isOpening, playOpening } from "../scrollEffects/opening";
 
 gsap.registerPlugin(useGSAP);
 
@@ -68,22 +69,32 @@ const Introduction = () => {
       glide(".dev-city", { top: 7, scale: 1, start: 0.15 });
 
       settle.current = tl;
+      let stopOpening;
 
-      // 2. On load the cover rises in, waits a moment, then settles
+      // 2. On load the cover rises in, waits a moment, then settles.
+      // After a page load it lets the opening go first
       if (prefersReducedMotion()) {
         tl.progress(1);
       } else {
         tl.progress(1).progress(0);
+        const hasOpening = isOpening();
 
         intro.current = gsap
           .timeline({
+            paused: hasOpening,
             onComplete: () => {
               setView("preview");
               tl.play();
             },
           })
-          .from(".dev-stage", { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" })
+          .from(
+            ".dev-stage",
+            { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" },
+            hasOpening ? CARD_START : 0
+          )
           .to({}, { duration: 0.9 }); // a moment to read it
+
+        if (hasOpening) stopOpening = playOpening(intro.current);
       }
 
       // Measure again when the card changes size
@@ -93,7 +104,10 @@ const Introduction = () => {
       };
 
       window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        stopOpening?.();
+      };
     },
     { scope: sectionRef }
   );
