@@ -2,100 +2,112 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Marquee from "../scrollEffects/Marquee";
-import {projects} from "../data/constant"
+import { projects } from "../data/constant";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+// These screens stay dark in both modes, so their colors are fixed.
+// Every second one is slightly lighter, to show where one ends and the next begins.
+const SCREEN_COLORS = ["bg-[#12110f]", "bg-[#1c1a17]"];
+
 const Projects = () => {
-  const root = useRef(null);
-  const trackRef = useRef(null);
+  const stackRef = useRef(null);
+  const covers = useRef([]); // covers[i] is the scroll distance where screen i gets covered
 
   useGSAP(
     () => {
-      /* Only the horizontal gallery lives here now */
-      const mm = gsap.matchMedia();
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const screens = gsap.utils.toArray(".project-screen", stackRef.current);
 
-      mm.add("(min-width: 768px)", () => {
-        const track = trackRef.current;
-        const getDistance = () => track.scrollWidth - window.innerWidth;
-
-        gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".gallery-pin",
-            start: "top top",
-            end: () => `+=${getDistance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-            snap: {
-              snapTo: 1 / (projects.length - 1),
-              duration: { min: 0.2, max: 0.6 },
-              ease: "power1.inOut",
+        // While the next screen slides up, the one behind it sinks back and dims
+        covers.current = screens.slice(1).map((nextScreen, i) => {
+          const tween = gsap.to(screens[i].querySelector(".project-panel"), {
+            scale: 0.92,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextScreen,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
             },
-          },
+          });
+          return tween.scrollTrigger;
         });
+
+        return () => {
+          covers.current = [];
+        };
       });
     },
-    { scope: root }
+    { scope: stackRef }
   );
 
+  // Keyboard users: going back to a link that is covered brings its screen back
+  const uncover = (e, i) => {
+    const cover = covers.current[i];
+    if (cover && window.scrollY > cover.start && e.target.matches(":focus-visible")) {
+      window.scrollTo(0, cover.start);
+    }
+  };
+
   return (
-    <section id="what-i-build" ref={root}>
-      {/* Marquee */}
-      <div>
-        <Marquee
-          text="Work — Projects"
-          className="py-2 text-lg font-semibold uppercase"
-          repeat={12}
-        />
-      </div>
+    <section>
+      {/* Each screen sticks to the top, so the next one slides over it.
+          The space above each screen keeps the previous one still for a moment */}
+      <div ref={stackRef} className="relative bg-[#0b0a09]">
+        {/* The heading stays above the pictures and leaves together with the last screen.
+            It sits next to the logo, or below it on phones */}
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div className="top-0 h-svh px-6 pt-21 motion-safe:sticky md:pt-7 md:text-center [@media(max-height:500px)]:pt-20 [@media(max-height:500px)]:text-left">
+            <h2 className="text-3xl text-[#f5f2ec] [@media(max-height:500px)]:text-2xl">Selected work</h2>
+          </div>
+        </div>
 
-      {/* Gallery (unchanged) */}
-      <div className="gallery-pin overflow-hidden md:h-screen">
-       <div
-          ref={trackRef}
-          className="flex flex-col md:h-full md:w-max md:flex-row"
-        >
-          {projects.map(({ id, title, tag, image, link }) => (
+        {projects.map(({ id, title, tag, image, link }, i) => (
+          <article
+            key={id}
+            onFocus={(e) => uncover(e, i)}
+            className="project-screen top-0 h-svh overflow-hidden bg-[#0b0a09] text-[#f5f2ec] motion-safe:sticky motion-safe:not-first-of-type:mt-[45svh] motion-safe:not-first-of-type:rounded-t-3xl motion-safe:not-first-of-type:shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.6)]"
+          >
             <div
-              key={id}
-              className="relative flex items-center justify-center overflow-hidden bg-black px-6 py-16 md:h-screen md:w-screen md:shrink-0 md:py-0"
+              className={`project-panel flex h-full flex-col justify-center px-6 pb-6 pt-32 md:px-16 md:pb-8 md:pt-22 [@media(max-height:500px)]:pb-3 [@media(max-height:500px)]:pl-42 [@media(max-height:500px)]:pr-22 [@media(max-height:500px)]:pt-4 ${
+                SCREEN_COLORS[i % 2]
+              }`}
             >
-              {/* Blurred full-bleed backdrop */}
-              <img
-                src={image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-25"
-              />
-
-              {/* Centered project card */}
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative z-10 block w-full max-w-lg text-white"
-              >
-                <div className="aspect-4/3 overflow-hidden rounded-xl shadow-2xl">
+              {/* As wide as possible while the whole screenshot still fits the height */}
+              <div className="mx-auto w-full md:w-[min(100%,(100svh-15.5rem)*2.116)] [@media(max-height:500px)]:w-[min(100%,(100svh-8.5rem)*2.116)]">
+                <div className="aspect-4/3 overflow-hidden rounded-xl md:aspect-[1917/906] md:rounded-2xl [@media(max-height:500px)]:aspect-[1917/906]">
+                  {/* Slightly larger than the frame, to hide the scrollbar in the screenshots */}
                   <img
                     src={image}
-                    alt={title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    alt={`${title} home page`}
+                    loading="lazy"
+                    className="origin-left scale-[1.02] object-top md:object-left-top"
                   />
                 </div>
-                <div className="mt-4 flex items-baseline justify-between">
-                  <h3 className="text-2xl">{title}</h3>
-                  <span className="text-sm opacity-70">{id}</span>
+
+                <div className="mt-6 md:flex md:items-end md:justify-between md:gap-10 [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:flex [@media(max-height:500px)]:items-end [@media(max-height:500px)]:justify-between">
+                  <div>
+                    <h3 className="text-4xl md:text-5xl [@media(max-height:500px)]:text-2xl">{title}</h3>
+                    <p className="mt-3 max-w-xl text-base text-[#a39b90] [@media(max-height:500px)]:mt-1 [@media(max-height:500px)]:text-sm">
+                      {tag}
+                    </p>
+                  </div>
+
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block shrink-0 py-1.5 text-base text-[#ff7a3d] underline-offset-4 hover:underline md:mt-0"
+                  >
+                    Visit site<span className="sr-only">: {title}</span>
+                  </a>
                 </div>
-                <p className="text-sm opacity-70">{tag}</p>
-              </a>
+              </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -1,30 +1,71 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/constant";
 
-// Starter page: the full project stories come in Step 7
-const WhatIBuild = () => (
-  <section className="mx-auto min-h-svh max-w-5xl px-6 pb-24 pt-36 md:pt-48">
-    <h1 className="text-6xl md:text-8xl">What I Build</h1>
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-    <ul className="mt-16 border-t border-line md:mt-24">
-      {projects.map(({ id, title, tag, link }) => (
-        <li key={id} className="border-b border-line">
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-6 py-8 transition-colors hover:text-accent"
-          >
-            <span>
-              <span className="block font-heading text-3xl leading-tight md:text-4xl">{title}</span>
-              <span className="mt-2 block text-base text-muted">{tag}</span>
-            </span>
-            <ArrowUpRight size={24} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-);
+const WhatIBuild = () => {
+  const pageRef = useRef(null);
+
+  // Each project fades in and rises gently, once
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray(".project-item", pageRef.current).forEach((item) => {
+          gsap.from(item, {
+            y: 40,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power2.out",
+            scrollTrigger: { trigger: item.parentElement, start: "top 85%", once: true },
+          });
+        });
+      });
+    },
+    { scope: pageRef }
+  );
+
+  return (
+    <section ref={pageRef} className="mx-auto max-w-6xl px-6 pb-24 pt-36 md:px-16 md:pb-40 md:pt-48">
+      <h1 className="text-6xl md:text-8xl">What I Build</h1>
+
+      <div className="mt-14 flex flex-col gap-24 md:mt-20 md:gap-40">
+        {projects.map(({ id, title, tag, image, link }) => (
+          <article key={id}>
+            <div className="project-item">
+              <div className="aspect-4/3 overflow-hidden rounded-xl border border-line md:aspect-[1917/906] md:rounded-2xl">
+                {/* Slightly larger than the frame, to hide the scrollbar in the screenshots */}
+                <img
+                  src={image}
+                  alt={`${title} home page`}
+                  className="origin-left scale-[1.02] object-top md:object-left-top"
+                />
+              </div>
+
+              <div className="mt-6 md:mt-8 md:flex md:items-end md:justify-between md:gap-10">
+                <div>
+                  <h2 className="text-4xl md:text-5xl">{title}</h2>
+                  <p className="mt-3 text-base text-muted">{tag}</p>
+                </div>
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex shrink-0 items-center gap-1.5 py-1.5 text-base text-accent underline-offset-4 hover:underline md:mt-0"
+                >
+                  Visit site<span className="sr-only">: {title}</span>
+                  <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default WhatIBuild;

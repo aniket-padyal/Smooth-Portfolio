@@ -1,6 +1,6 @@
-import jewellery from "../images/Ani-Jewellery.png";
-import macOS from "../images/MacOS-Portfolio.png";
-import maestrino from "../images/maestrino.png"
+import jewellery from "../images/jewellery.webp";
+import macOS from "../images/macos.webp";
+import maestrino from "../images/maestrino.webp";
 import aniket from "../images/aniket-intro.webp";
 
 const expertise = [
