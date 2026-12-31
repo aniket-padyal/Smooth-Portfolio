@@ -57,6 +57,10 @@ const navLinks = [
 
 const contact = {
   email: "aniketpadyal07@gmail.com",
+  links: [
+    { label: "GitHub", href: "https://github.com/aniket-padyal" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aniket-padyal-354653308/" },
+  ],
 };
 
 const projects = [

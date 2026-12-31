@@ -1,15 +1,43 @@
+import CopyEmail from "../components/CopyEmail";
 import { contact } from "../data/constant";
 
-// Starter page: the full contact page comes in Step 8
+// Together with the thin footer (5rem) this fills one screen
 const GetInTouch = () => (
-  <section className="mx-auto flex min-h-svh max-w-5xl flex-col justify-center px-6 py-36">
+  <section className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col justify-center px-6 pb-14 pt-28 md:px-16">
     <h1 className="text-6xl md:text-8xl">Get In Touch</h1>
-    <a
-      href={`mailto:${contact.email}`}
-      className="mt-10 w-fit break-all text-xl underline decoration-line underline-offset-8 transition-colors hover:text-accent md:text-2xl"
-    >
-      {contact.email}
-    </a>
+
+    <div className="mt-14 flex flex-col gap-12 md:mt-20 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2 className="font-body text-base tracking-normal text-muted">Email</h2>
+        <a
+          href={`mailto:${contact.email}`}
+          className="mt-3 block w-fit whitespace-nowrap font-heading text-[min(8.8vw,4.5rem)] leading-tight tracking-[-0.02em] transition-colors hover:text-accent"
+        >
+          {contact.email}
+        </a>
+        <div className="mt-6">
+          <CopyEmail />
+        </div>
+      </div>
+
+      <div className="lg:text-right">
+        <h2 className="font-body text-base tracking-normal text-muted">Elsewhere</h2>
+        <ul className="mt-2">
+          {contact.links.map(({ label, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-1.5 transition-colors hover:text-accent"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </section>
 );
 
