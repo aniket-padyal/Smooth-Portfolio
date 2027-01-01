@@ -3,6 +3,17 @@
 /* short: for low screens, such as small laptops and phones with browser bars */
 @custom-variant short (@media (max-height: 780px));
 
+/* phone: phones held upright or sideways. sideways: only phones held sideways */
+@custom-variant phone {
+  @media (max-width: 767.98px) {
+    @slot;
+  }
+  @media (max-height: 500px) {
+    @slot;
+  }
+}
+@custom-variant sideways (@media (max-height: 500px));
+
 @theme static {
   /* Warm Paper: light mode (default) */
   --color-bg: #f8f6f2;
@@ -19,6 +30,10 @@
   /* Fonts, loaded in index.html */
   --font-heading: "Instrument Serif", serif;
   --font-body: "Inter", sans-serif;
+
+  /* Main headings on phones: 48px, a little smaller on very narrow screens */
+  --text-title: min(3rem, 13.7vw);
+  --text-title--line-height: 1;
 }
 
 :root {

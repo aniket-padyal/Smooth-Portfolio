@@ -65,6 +65,7 @@ Work on the first unticked step. Tick a step (`[x]`) only after Aniket has appro
 - [x] **Step 10: Journey.** A new section with Aniket's work journey as a timeline: first an intern at a firm, now full time at the same firm. Ask Aniket for the firm's name, job titles, dates, what he worked on, and where the section should go. Do not invent any of it
 - [x] **Step 11: Small interactions.** Small, quiet interactions on the What I Build and Get In Touch pages. Suggest ideas with preview pictures first
 - [x] **Step 12: Opening.** A short opening, not a loading screen: "aniket.dev" comes into focus, then glides into the logo's place while the intro card rises in. Plays on every load or refresh of Home, can be skipped, off with reduced motion
+- [ ] **Step 13: Small screens.** One clean, consistent design on phones: shared rules for side margins, section spacing, headings and text sizes, easy-to-tap buttons. Desktop stays as it is
 
 ## Design direction: clean, Apple-like minimal
 - Lots of whitespace, one clear focal point per screen

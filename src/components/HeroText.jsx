@@ -75,11 +75,11 @@ const HeroText = () => {
   );
 
   return (
-    <section ref={sectionRef} className="px-6 py-24 md:px-16 md:py-0">
+    <section ref={sectionRef} className="px-6 py-20 md:px-16 md:py-0">
       <div className="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-20">
         {/* Desktop only: one big word that stays in place. Phones show it above each text */}
         <div aria-hidden="true" className="hidden md:block">
-          <div className="sticky top-0 grid h-svh content-center font-heading text-[clamp(6rem,13vw,12rem)] leading-none tracking-[-0.02em]">
+          <div className="sticky top-0 grid h-svh content-center font-heading text-[clamp(6rem,13vw,12rem)] leading-none tracking-[-0.02em] sideways:text-title">
             {story.map(({ word }) => (
               <span key={word} className="story-word [grid-area:1/1]">
                 {[...word].map((letter, i) => (
@@ -93,11 +93,11 @@ const HeroText = () => {
         {/* Desktop: a full screen of space before each text, so one leaves at the top
             just as the next arrives from the bottom. The space at the end lets the
             last text leave too, while its word stays in place */}
-        <div className="flex flex-col gap-28 md:gap-0 md:pb-[100svh]">
+        <div className="flex flex-col gap-20 md:gap-0 md:pb-[100svh]">
           {story.map(({ word, text }) => (
             <div key={word} className="story-part md:pt-[100svh]">
               <div className="story-text">
-                <h2 className="mb-4 text-6xl md:sr-only">{word}</h2>
+                <h2 className="mb-4 text-title md:sr-only">{word}</h2>
                 <p className="text-2xl leading-normal lg:text-3xl lg:leading-normal">{text}</p>
               </div>
             </div>

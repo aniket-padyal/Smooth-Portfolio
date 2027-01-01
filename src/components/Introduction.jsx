@@ -128,10 +128,13 @@ const Introduction = () => {
     <section
       id="home"
       ref={sectionRef}
-      className="flex min-h-svh w-full items-center justify-center px-6 pb-10 pt-22"
+      className="flex min-h-svh w-full items-center justify-center px-6 pb-10 pt-22 sideways:py-5"
     >
-      <div className="dev-stage flex w-[min(22.5rem,46svh,100%)] flex-col items-center gap-7">
-        <DeveloperCard />
+      {/* Phones held sideways: the switch sits to the left of the card, which fills the height */}
+      <div className="dev-stage flex w-[min(22.5rem,46svh,100%)] flex-col items-center gap-7 phone:gap-5 sideways:w-auto sideways:flex-row-reverse sideways:gap-8">
+        <div className="w-full sideways:w-[calc((100svh-2.5rem)/1.5)]">
+          <DeveloperCard />
+        </div>
 
         <div role="group" aria-label="Card view" className="relative flex rounded-full bg-line p-1 text-sm">
           <span
@@ -146,7 +149,7 @@ const Introduction = () => {
               type="button"
               aria-pressed={view === option}
               onClick={() => show(option)}
-              className={`relative w-24 cursor-pointer rounded-full py-2 capitalize transition-colors ${
+              className={`relative w-24 cursor-pointer rounded-full py-2 capitalize transition-colors phone:py-3 ${
                 view === option ? "font-medium text-ink" : "text-ink/75 hover:text-ink"
               }`}
             >
