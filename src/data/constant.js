@@ -73,7 +73,7 @@ const projects = [
   },
   {
     id: "02",
-    title: "Maestrino",
+    title: "OVR91",
     tag: "Next · Tailwind · GSAP · Supabase",
     image: maestrino,
     link: "https://half-time.vercel.app/",

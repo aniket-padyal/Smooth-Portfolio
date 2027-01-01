@@ -142,7 +142,7 @@ export const RequestDemo = () => {
         {REQUEST.slice(3)}
       </span>
       <span className="answer text-muted">200 OK</span>
-      <span className="answer">{'[ { "title": "Maestrino" } ]'}</span>
+      <span className="answer">{'[ { "title": "OVR91" } ]'}</span>
     </code>
   );
 };

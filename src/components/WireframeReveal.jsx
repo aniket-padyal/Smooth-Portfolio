@@ -7,7 +7,7 @@ import { projects } from "../data/constant";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const maestrino = projects.find(({ title }) => title === "Maestrino");
+const ovr91 = projects.find(({ title }) => title === "OVR91");
 
 const WireframeReveal = () => {
   const sectionRef = useRef(null);
@@ -90,8 +90,8 @@ const WireframeReveal = () => {
             <div className="absolute inset-0 scale-[1.012]">
               <MaestrinoWireframe />
               <img
-                src={maestrino.image}
-                alt={`${maestrino.title} home page`}
+                src={ovr91.image}
+                alt={`${ovr91.title} home page`}
                 width="1917"
                 height="906"
                 loading="lazy"
@@ -101,7 +101,7 @@ const WireframeReveal = () => {
             </div>
           </div>
 
-          <p className="mt-5 text-base text-muted [@media(max-height:500px)]:hidden">{maestrino.title}</p>
+          <p className="mt-5 text-base text-muted [@media(max-height:500px)]:hidden">{ovr91.title}</p>
         </div>
       </div>
     </section>
