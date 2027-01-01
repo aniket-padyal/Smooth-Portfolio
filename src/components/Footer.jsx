@@ -36,7 +36,7 @@ const Footer = ({ isSmall }) => {
         <h2 className="font-body text-base tracking-normal text-muted">Let's work together</h2>
         <a
           href={`mailto:${contact.email}`}
-          className="mt-5 whitespace-nowrap font-heading text-[min(8.8vw,7rem,15svh)] leading-tight tracking-[-0.02em] motion-reduce:hover:text-accent pointer-coarse:active:text-accent"
+          className="relative mt-5 whitespace-nowrap before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] font-heading text-[min(8.8vw,7rem,15svh)] leading-tight tracking-[-0.02em] motion-reduce:hover:text-accent pointer-coarse:active:text-accent"
         >
           <GlowText>{contact.email}</GlowText>
         </a>
@@ -59,7 +59,7 @@ const Footer = ({ isSmall }) => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block py-2 transition-colors hover:text-accent"
+                className="inline-block py-2 transition-colors phone:py-3 hover:text-accent"
               >
                 {label}
               </a>

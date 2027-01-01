@@ -29,10 +29,10 @@ const WhatIBuild = () => {
   );
 
   return (
-    <section ref={pageRef} className="mx-auto max-w-6xl px-6 pb-24 pt-36 md:px-16 md:pb-40 md:pt-48">
-      <h1 className="text-6xl md:text-8xl">What I Build</h1>
+    <section ref={pageRef} className="mx-auto max-w-6xl px-6 pb-20 pt-28 md:px-16 md:pb-40 md:pt-48 sideways:pb-20 sideways:pt-28">
+      <h1 className="text-title md:text-8xl sideways:text-title">What I Build</h1>
 
-      <div className="mt-14 flex flex-col gap-24 md:mt-20 md:gap-40">
+      <div className="mt-12 flex flex-col gap-20 md:mt-20 md:gap-40 sideways:mt-12 sideways:gap-20">
         {projects.map(({ id, title, tag, image, link }, i) => (
           <article key={id} className="group">
             <div className="project-item">
@@ -57,14 +57,14 @@ const WhatIBuild = () => {
 
               <div className="mt-6 md:mt-8 md:flex md:items-end md:justify-between md:gap-10">
                 <div>
-                  <h2 className="text-4xl md:text-5xl">{title}</h2>
+                  <h2 className="text-4xl phone:text-[2rem] phone:leading-[1.05] md:text-5xl">{title}</h2>
                   <p className="mt-3 text-base text-muted">{tag}</p>
                 </div>
                 <a
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="draw-line mt-3 inline-flex shrink-0 items-center gap-1.5 py-1.5 text-base text-accent md:mt-0"
+                  className="draw-line mt-2 inline-flex shrink-0 items-center gap-1.5 py-1.5 text-base text-accent phone:py-2.5 phone:[--line-bottom:0.5rem] md:mt-0"
                 >
                   Visit site<span className="sr-only">: {title}</span>
                   <ArrowUpRight
