@@ -74,12 +74,12 @@ const WireframeReveal = () => {
     <section ref={sectionRef} className="h-[220svh] motion-reduce:h-svh md:motion-safe:h-[280svh]">
       {/* Stays still while the taller section scrolls past.
           The max-height classes are for phones held sideways */}
-      <div className="sticky top-0 flex h-svh flex-col items-center justify-center px-6 pt-12 [@media(max-height:500px)]:pt-4">
+      <div className="sticky top-0 flex h-svh flex-col items-center justify-center px-6 pt-12 md:max-lg:px-16 [@media(max-height:500px)]:pt-4">
         <div className="w-full md:w-[min(100%,72rem,(100svh-19rem)*2.116)] [@media(max-height:500px)]:w-[min(100%,(100svh-7.5rem)*2.116)]">
           <h2 className="sr-only">From wireframe to finished website</h2>
           <div
             aria-hidden="true"
-            className="mb-8 grid whitespace-nowrap font-heading text-[2.75rem] leading-none tracking-[-0.02em] md:mb-10 md:text-7xl [@media(max-height:500px)]:mb-4 [@media(max-height:500px)]:text-center [@media(max-height:500px)]:text-4xl"
+            className="mb-8 grid whitespace-nowrap font-heading text-title leading-none tracking-[-0.02em] md:mb-10 md:text-7xl [@media(max-height:500px)]:mb-4 [@media(max-height:500px)]:text-4xl"
           >
             <span className="wire-heading opacity-0 [grid-area:1/1]">From wireframe</span>
             <span className="wire-heading [grid-area:1/1]">To finished website</span>

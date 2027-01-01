@@ -10,6 +10,7 @@ import { CARD_START, GLIDE_START, endOpening, isOpening, playOpening } from "../
 gsap.registerPlugin(useGSAP);
 
 const TOP_AREA = 16; // the logo only shows this close to the top of the page
+const MIN_MOVE = 8; // smaller scroll moves don't hide or show the menu button
 
 const Navbar = () => {
   const { key } = useLocation();
@@ -71,8 +72,21 @@ const Navbar = () => {
   // The logo has no background, so it hides before any text can scroll behind it
   const [isLogoHidden, setIsLogoHidden] = useState(false);
 
+  // Phones: the menu button hides while scrolling down and comes back while scrolling up
+  const [isButtonHidden, setIsButtonHidden] = useState(false);
+
   useEffect(() => {
-    const handleScroll = () => setIsLogoHidden(window.scrollY > TOP_AREA);
+    let lastY = window.scrollY;
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const isAtTop = y <= TOP_AREA;
+      setIsLogoHidden(!isAtTop);
+
+      if (!isAtTop && Math.abs(y - lastY) < MIN_MOVE) return;
+      setIsButtonHidden(!isAtTop && y > lastY);
+      lastY = y;
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -107,7 +121,7 @@ const Navbar = () => {
         ref={logoRef}
         to="/"
         aria-label="aniket.dev, home"
-        className={`fixed left-6 top-6 z-50 font-heading text-4xl leading-[0.95] tracking-[-0.02em] text-white mix-blend-difference transition-transform duration-200 ease-out focus-visible:translate-y-0 motion-reduce:transition-none ${
+        className={`fixed left-6 top-6 z-50 font-heading text-4xl leading-[0.95] tracking-[-0.02em] text-white mix-blend-difference transition-transform duration-200 ease-out before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] focus-visible:translate-y-0 motion-reduce:transition-none ${
           isLogoHidden ? "-translate-y-20" : ""
         }`}
       >
@@ -117,8 +131,8 @@ const Navbar = () => {
       </Link>
 
       <nav ref={navRef} aria-label="Main">
-        {/* Menu button. Same blend as the logo: a white circle on dark parts of the page and
-            a black one on light parts. While open, only the X shows on top of the card */}
+        {/* Menu button: a solid circle in the theme color, easy to see on light and dark parts
+            of the page. While open, only the X shows on top of the card */}
         <button
           ref={menuButton}
           type="button"
@@ -126,9 +140,9 @@ const Navbar = () => {
           aria-expanded={isMenuOpen}
           aria-controls="menu-card"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          className={`fixed right-6 top-5 z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full mix-blend-difference transition-colors duration-300 motion-reduce:transition-none ${
-            isMenuOpen ? "bg-transparent text-white" : "bg-white text-black"
-          }`}
+          className={`fixed right-6 top-5 z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border transition-[color,background-color,border-color,translate] duration-300 motion-reduce:transition-none ${
+            isMenuOpen ? "border-transparent bg-transparent text-surface" : "border-line bg-surface text-ink"
+          } ${isButtonHidden && !isMenuOpen ? "phone:not-focus-visible:-translate-y-20" : ""}`}
         >
           <Menu
             size={25}
@@ -154,9 +168,9 @@ const Navbar = () => {
               : "pointer-events-none -translate-y-2 scale-95 opacity-0"
           }`}
         >
-          <h2 className="mb-4 cursor-default text-2xl">Menu</h2>
+          <h2 className="mb-4 cursor-default text-2xl phone:mb-2">Menu</h2>
 
-          <ul className="flex flex-col gap-3 text-xl">
+          <ul className="flex flex-col gap-3 text-xl phone:gap-0">
             {navLinks.map(({ label, to }) => (
               <li
                 key={to}
@@ -164,7 +178,7 @@ const Navbar = () => {
                   isMenuOpen ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"
                 }`}
               >
-                <NavLink to={to} className="transition-opacity hover:opacity-70">
+                <NavLink to={to} className="transition-opacity hover:opacity-70 phone:block phone:py-2">
                   {label}
                 </NavLink>
               </li>
